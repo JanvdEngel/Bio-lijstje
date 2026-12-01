@@ -211,10 +211,14 @@ def kaart(product, residu):
         )
     # De naam linkt naar de eigen pagina van de soort. Zo verwijzen de twaalf
     # maandpagina's samen naar alle soortpagina's, en die andersom terug.
+    if product["naam"] in GEEN_EIGEN_PAGINA:
+        naamregel = f'<span class="name-text">{esc(product["naam"])}</span>'
+    else:
+        naamregel = (f'<a class="name-text" href="/seizoen/{slug(product["naam"])}/">'
+                     f'{esc(product["naam"])}</a>')
     return (
         '      <div class="card">\n'
-        f'        <p class="item-name"><a class="name-text" href="/seizoen/{slug(product["naam"])}/">'
-        f'{esc(product["naam"])}</a>{vlag}</p>\n'
+        f'        <p class="item-name">{naamregel}{vlag}</p>\n'
         f'        <p class="item-tip">{esc(product["tip"])}</p>'
         f'{regel}{uitleg}\n'
         '      </div>'
@@ -391,6 +395,20 @@ MAANDEN = ["januari", "februari", "maart", "april", "mei", "juni", "juli",
            "augustus", "september", "oktober", "november", "december"]
 
 
+# Soorten zonder eigen pagina.
+#
+# Een pagina verdient zijn bestaan als hij iets te melden heeft: meerdere
+# maandtips, een residucijfer, of hoe vaak de soort in de aanbieding stond.
+# Deze twee hebben niets van dat alles — één maand, één tip van vier woorden,
+# geen NVWA-cijfer, en in 88 gemeten dagen nooit in een aanbieding. Wat erover
+# te zeggen valt staat al op de maandpagina, in context.
+#
+# Bewust een korte lijst met namen en geen drempelwaarde. Een regel als "minder
+# dan drie maanden" meet hoeveel tekst de generator kan maken, niet of de
+# pagina ergens over gaat: die zou tomaat wegsnijden (drie maanden, maar 33
+# dagen in de aanbieding) en savooiekool houden (acht maanden, nooit gezien).
+GEEN_EIGEN_PAGINA = {"Lente-ui", "Bosui"}
+
 AANBOD = HIER / "aanbod_per_soort.json"
 
 
@@ -443,8 +461,10 @@ def aanbodblok(soort, aanbod):
                 f"biologische {esc(naam.lower())} in de aanbieding, ook niet in "
                 f"{'zijn' if not meervoud(naam) else 'hun'} eigen seizoen.")
     else:
-        deel = (f"Het seizoen van {esc(naam.lower())} valt buiten de periode die tot "
-                f"nu toe gemeten is, dus hierover valt nog niets te zeggen.")
+        # Niets gemeten in dit seizoen. Een kop met daaronder de mededeling
+        # dat er niets te melden valt is erger dan geen kop: het neemt de
+        # ruimte van inhoud zonder inhoud te zijn.
+        return ""
 
     return f"""
   <section class="group">
@@ -530,7 +550,7 @@ def verwanten(soort, alle, aantal=6):
     eigen = set(soort["maanden"])
     scores = []
     for s in alle.values():
-        if s["naam"] == soort["naam"]:
+        if s["naam"] == soort["naam"] or s["naam"] in GEEN_EIGEN_PAGINA:
             continue
         ander = set(s["maanden"])
         overlap = len(eigen & ander) / len(eigen | ander)
@@ -681,9 +701,16 @@ def productpagina(soort, alle, data, residu, aanbod=None):
 def soortenlijst(alle):
     """A tot z op /seizoen/. Hier staat alleen de naam met een link, dus het
     concurreert niet met de maandpagina's (zie de kop van dit bestand)."""
+    def regel(s):
+        # Zonder eigen pagina blijft de soort staan, met zijn maanden
+        # erachter; er is alleen niets om naartoe te klikken.
+        if s["naam"] in GEEN_EIGEN_PAGINA:
+            return (f'      <li>{esc(s["naam"])} '
+                    f'<span class="soort-mnd">{esc(periode(s["maanden"]))}</span></li>')
+        return f'      <li><a href="/seizoen/{slug(s["naam"])}/">{esc(s["naam"])}</a></li>'
+
     items = "\n".join(
-        f'      <li><a href="/seizoen/{slug(s["naam"])}/">{esc(s["naam"])}</a></li>'
-        for s in sorted(alle.values(), key=lambda s: s["naam"].lower())
+        regel(s) for s in sorted(alle.values(), key=lambda s: s["naam"].lower())
     )
     return (
         '  <section class="group" id="soorten">\n'
@@ -945,7 +972,8 @@ def main():
               f"t/m {aanbod['tot']}")
     else:
         print("aanbod_per_soort.json ontbreekt; het aanbodblok blijft weg")
-    paginas += [productpagina(s, alle, data, residu, aanbod) for s in alle.values()]
+    paginas += [productpagina(s, alle, data, residu, aanbod)
+                for s in alle.values() if s["naam"] not in GEEN_EIGEN_PAGINA]
 
     for p in paginas:
         n = schrijf(p, sjabloon)

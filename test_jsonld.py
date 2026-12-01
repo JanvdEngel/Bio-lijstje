@@ -107,11 +107,20 @@ print("\ngegenereerde pagina's")
 paginas = sorted(HIER.glob("seizoen/*/index.html")) + [
     HIER / "seizoen" / "index.html", HIER / "over" / "index.html"]
 paginas = [p for p in paginas if p.exists()]
-# Twaalf maanden, /seizoen/, /over/, en één pagina per soort in de data.
+# Twaalf maanden, /seizoen/, /over/, en één pagina per soort — behalve de
+# soorten die er bewust geen hebben. Dat aantal stond hier eerst als los getal
+# en viel om zodra er iets veranderde; nu komt het uit dezelfde bron als de
+# generator, zodat de test meebeweegt met een bewuste keuze en alleen omvalt
+# bij een onbedoelde.
+import sys as _sys
+_sys.path.insert(0, str(HIER / "seizoen"))
+from bouw_paginas import GEEN_EIGEN_PAGINA as _geen  # noqa: E402
+
 _soorten = {p["naam"] for m in json.loads((HIER / "seizoen" / "seizoensdata.json")
             .read_text(encoding="utf-8"))["maanden"] for p in m["groente"] + m["fruit"]}
+_verwacht = 14 + len(_soorten - _geen)
 keur("er is een pagina per maand en per soort",
-     len(paginas) == 14 + len(_soorten), f"{len(paginas)} i.p.v. {14 + len(_soorten)}")
+     len(paginas) == _verwacht, f"{len(paginas)} i.p.v. {_verwacht}")
 
 zonder = []
 kapot = []

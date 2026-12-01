@@ -138,12 +138,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://hetbiolijstje.nl/seizoen/bosui/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://hetbiolijstje.nl/seizoen/braam/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>yearly</changefreq>
@@ -211,12 +205,6 @@
   </url>
   <url>
     <loc>https://hetbiolijstje.nl/seizoen/kropsla/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://hetbiolijstje.nl/seizoen/lente-ui/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>

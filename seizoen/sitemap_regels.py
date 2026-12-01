@@ -49,9 +49,10 @@ for m in data["maanden"]:
 # Eén pagina per soort, dezelfde lijst als bouw_paginas.py maakt.
 import sys
 sys.path.insert(0, str(WORTEL / "seizoen"))
-from bouw_paginas import slug, soorten  # noqa: E402
+from bouw_paginas import GEEN_EIGEN_PAGINA, slug, soorten  # noqa: E402
 
-for naam in sorted(soorten(data), key=str.lower):
+# Twee soorten hebben geen eigen pagina; zie GEEN_EIGEN_PAGINA.
+for naam in sorted(set(soorten(data)) - GEEN_EIGEN_PAGINA, key=str.lower):
     regels += [
         "  <url>",
         f"    <loc>https://hetbiolijstje.nl/seizoen/{slug(naam)}/</loc>",
