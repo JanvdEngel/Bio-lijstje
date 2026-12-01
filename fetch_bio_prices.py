@@ -32,6 +32,7 @@ Installatie & cron: zie README.md.
 import os
 import re
 import json
+import unicodedata
 import time
 import logging
 from datetime import datetime
@@ -509,6 +510,10 @@ PRIJSPROFEET_PAGE_PAUZE_KEY = 0.5
 # Hoe vaak we een snelheidsgrens op dezelfde pagina accepteren voordat we die
 # winkel opgeven. Zonder deze grens kon de lus oneindig doordraaien.
 PRIJSPROFEET_MAX_429 = 3
+# Idem voor een timeout of een 5xx op dezelfde pagina. Twee herpogingen, want
+# het gaat om haperingen die vanzelf overgaan; houdt het aan, dan is het een
+# storing en krijgt de winkel de status "onvolledig" zoals voorheen.
+PRIJSPROFEET_MAX_HERPOGINGEN = 2
 FOLDERZ_MAX_PAGES = 120  # veiligheidsgrens; Lidl had er ~34-36 tijdens het bouwen
 MAX_ITEMS_PER_STORE = 15  # cap na dedup, grootste korting eerst — houdt winkels in verhouding
 
@@ -876,21 +881,46 @@ def fetch_aanbiedingen_prijsprofeet(store_label, retailer_slug):
     resultaten = []
     pagina = 1
     pogingen_429 = 0
+    pogingen_fout = 0
     onvolledig = False
     stukgelopen = False
     leeg_bij_start = False
     try:
         while pagina <= PRIJSPROFEET_MAX_PAGES:
-            resp = requests.get(
-                PRIJSPROFEET_PRODUCTS_URL,
-                headers=headers,
-                timeout=20,
-                params={
-                    "retailer": retailer_slug,
-                    "page": pagina,
-                    "page_size": PRIJSPROFEET_PAGE_SIZE,
-                },
-            )
+            # Eén hapering kostte de rest van de winkel. Een 429 werd al
+            # opnieuw geprobeerd, maar een timeout of een 5xx sprong meteen naar
+            # de except hieronder, en dan stopte de paginering met wat er tot
+            # dan toe was — bij AH zijn dat zo zestien pagina's. Netwerkfouten
+            # zijn meestal van voorbijgaande aard, dus twee herpogingen met een
+            # pauze ertussen voordat we het opgeven.
+            try:
+                resp = requests.get(
+                    PRIJSPROFEET_PRODUCTS_URL,
+                    headers=headers,
+                    timeout=20,
+                    params={
+                        "retailer": retailer_slug,
+                        "page": pagina,
+                        "page_size": PRIJSPROFEET_PAGE_SIZE,
+                    },
+                )
+            except requests.RequestException as e:
+                pogingen_fout += 1
+                if pogingen_fout > PRIJSPROFEET_MAX_HERPOGINGEN:
+                    raise
+                log.info(f"{store_label}: pagina {pagina} gaf een netwerkfout "
+                         f"({type(e).__name__}), poging {pogingen_fout} van "
+                         f"{PRIJSPROFEET_MAX_HERPOGINGEN}")
+                time.sleep(pauze * 3)
+                continue
+            if 500 <= resp.status_code < 600:
+                pogingen_fout += 1
+                if pogingen_fout > PRIJSPROFEET_MAX_HERPOGINGEN:
+                    resp.raise_for_status()
+                log.info(f"{store_label}: pagina {pagina} gaf {resp.status_code}, "
+                         f"poging {pogingen_fout} van {PRIJSPROFEET_MAX_HERPOGINGEN}")
+                time.sleep(pauze * 3)
+                continue
             # Een 429 is geen storing maar een snelheidsgrens, en die verdient
             # een adempauze in plaats van het opgeven van de hele winkel. Dat
             # deed dit blok eerder wél: raise_for_status() sprong naar de except
@@ -919,6 +949,7 @@ def fetch_aanbiedingen_prijsprofeet(store_label, retailer_slug):
                 time.sleep(wacht)
                 continue
             pogingen_429 = 0
+            pogingen_fout = 0
             resp.raise_for_status()
             # /products zet de lijst onder "products", /search onder "results".
             # Beide accepteren, zodat een verkeerde aanname hier niet stil tot
@@ -1104,6 +1135,12 @@ def _naamsleutel(naam):
     prijs. Weglaten maakt ze gelijk; een spatie zou dat juist niet doen."""
     kern = naam.strip().lower()
     kern = re.sub(r"[-‐-―]", "", kern)   # koppelteken en de streepjesfamilie
+    # En de accenten eraf, om dezelfde reden als de streepjes: "Bonduelle Crispy
+    # mais bio" en "Bonduelle Crispy maïs bio" zijn hetzelfde product met twee
+    # prijsreeksen. Tien van de 279 sleutels dragen een diakriet, dus dit gaat
+    # vaker spelen dan die ene. _hersleutel voegt de bestaande reeksen samen.
+    kern = "".join(teken for teken in unicodedata.normalize("NFKD", kern)
+                   if not unicodedata.combining(teken))
     return re.sub(r"\s+", " ", kern).strip()
 
 

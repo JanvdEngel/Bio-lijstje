@@ -116,6 +116,41 @@ keur('afbreken na pagina 1 geeft status "onvolledig"', status == "onvolledig",
      f'kreeg "{status}"')
 keur("wat al gelukt was blijft staan", len(items) >= 1, f"kreeg {len(items)} items")
 
+# Een hapering is geen storing. Tot december 2026 sprong een timeout of een 5xx
+# meteen naar de except die de hele paginering afbrak: bij AH kostte dat zo
+# zestien van de 28 pagina's, met status "onvolledig" en verder geen spoor.
+# Alleen een 429 werd opnieuw geprobeerd.
+import requests as _rq
+
+goed100 = [goed] * 100
+items, status = draai([_rq.ConnectionError("weg"), NepAntwoord(producten=goed100),
+                       NepAntwoord(producten=[])])
+keur('een netwerkfout wordt opnieuw geprobeerd', status == "ok", f'kreeg "{status}"')
+keur("en de pagina komt alsnog binnen", len(items) >= 1, f"kreeg {len(items)} items")
+
+items, status = draai([NepAntwoord(status_code=503), NepAntwoord(producten=goed100),
+                       NepAntwoord(producten=[])])
+keur('een 503 wordt opnieuw geprobeerd', status == "ok", f'kreeg "{status}"')
+
+items, status = draai([_rq.Timeout("traag"), _rq.Timeout("traag"),
+                       NepAntwoord(producten=goed100), NepAntwoord(producten=[])])
+keur("twee haperingen achter elkaar mag nog", status == "ok", f'kreeg "{status}"')
+
+items, status = draai([_rq.Timeout("traag")] * 3)
+keur("drie keer achter elkaar is wel een storing", status == "mislukt",
+     f'kreeg "{status}"')
+
+# Een halverwege afgebroken winkel blijft "onvolledig", ook na de herpogingen.
+items, status = draai([NepAntwoord(producten=goed100)] + [_rq.Timeout("traag")] * 3)
+keur("afbreken op pagina 2 blijft onvolledig", status == "onvolledig",
+     f'kreeg "{status}"')
+keur("en houdt wat er al was", len(items) >= 1)
+
+# Een 404 is geen hapering maar een fout adres: niet blijven proberen.
+items, status = draai([NepAntwoord(status_code=404)])
+keur("een 404 wordt niet opnieuw geprobeerd", status == "mislukt",
+     f'kreeg "{status}"')
+
 # Drie keer een 429 op dezelfde pagina: opgeven met wat we hebben.
 items, status = draai([NepAntwoord(status_code=429)] * (bio.PRIJSPROFEET_MAX_429 + 1))
 keur('drie keer een snelheidsgrens geeft status "onvolledig"', status == "onvolledig",
