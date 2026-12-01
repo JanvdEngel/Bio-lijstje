@@ -580,6 +580,33 @@ PRODUCTEN_EINDE = "<!--/PRODUCTEN-->"
 # Feature 1: bio-aanbiedingen per winkel (PrijsProfeet-API + Folderz.nl)
 # ---------------------------------------------------------------------------
 
+# Welke van twee gelijke producten je houdt
+# ---------------------------------------------------------------------------
+# Het dedupliceren hield de eerste die langskwam. Dat was goed genoeg toen het
+# alleen ging om hetzelfde product uit twee bronnen met dezelfde prijs — zie
+# _naamsleutel over de kastanjechampignons uit PrijsProfeet en Folderz. Maar
+# "de eerste" is geen keuze, en bij twee verschillende prijzen onder dezelfde
+# naam kon de duurste winnen.
+#
+# Een voorwaarde weegt zwaarder dan het bedrag. EUR 1,67 bij drie stuks is
+# lager dan een losse EUR 1,99, maar een bezoeker die er één koopt betaalt dat
+# bedrag niet. Dus eerst zonder voorwaarde, dan pas op prijs.
+def _hou_de_beste(items):
+    """Houdt per genormaliseerde naam de aanbieding waar een bezoeker het meest
+    aan heeft: liefst zonder voorwaarde, en dan de laagste prijs."""
+    def rang(item):
+        heeft_voorwaarde = bool(item.get("vanaf") or item.get("voorwaarde"))
+        return (heeft_voorwaarde, item.get("actieprijs", float("inf")))
+
+    beste = {}
+    for item in items:
+        sleutel = _naamsleutel(item["naam"])
+        huidige = beste.get(sleutel)
+        if huidige is None or rang(item) < rang(huidige):
+            beste[sleutel] = item
+    return list(beste.values())
+
+
 def fetch_aanbiedingen(store_label, retailer_slug, folderz_slug):
     """Combineert twee bronnen voor de bio-aanbiedingen van één winkel:
     - PrijsProfeet-API: schoon, gratis, sleutelloos JSON.
@@ -603,14 +630,7 @@ def fetch_aanbiedingen(store_label, retailer_slug, folderz_slug):
         if aanvulling and status == "mislukt":
             status = "onvolledig"
 
-    gezien = set()
-    gededupliceerd = []
-    for item in resultaten:
-        sleutel = _naamsleutel(item["naam"])
-        if sleutel in gezien:
-            continue
-        gezien.add(sleutel)
-        gededupliceerd.append(item)
+    gededupliceerd = _hou_de_beste(resultaten)
 
     # Cap per winkel, grootste korting eerst — anders kan een winkel met een
     # grote catalogus (AH en Plus hebben er elk ~2300) de pagina domineren
