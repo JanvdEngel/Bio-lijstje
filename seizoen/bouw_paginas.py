@@ -391,6 +391,74 @@ MAANDEN = ["januari", "februari", "maart", "april", "mei", "juni", "juli",
            "augustus", "september", "oktober", "november", "december"]
 
 
+AANBOD = HIER / "aanbod_per_soort.json"
+
+
+def leesbare_dag(iso):
+    """'2026-07-22' wordt '22 juli 2026'."""
+    try:
+        jaar, maand, dag = iso.split("-")
+        return f"{int(dag)} {MAANDEN[int(maand) - 1]} {jaar}"
+    except (ValueError, IndexError):
+        return iso
+
+
+def aanbod_lezen():
+    """Hoe vaak elke soort in de gemeten dagen in de aanbieding stond.
+
+    Afgeleid uit de dagtellingen op de Pi en met de hand ververst bij een
+    herbouw. Ontbreekt het bestand, dan blijft het blok weg — liever niets dan
+    een getal dat niet klopt."""
+    try:
+        return json.loads(AANBOD.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+
+
+def aanbodblok(soort, aanbod):
+    """Het blok 'Hoe vaak in de aanbieding', met per soort een echt getal.
+
+    Hier stond op alle 54 pagina's dezelfde zin: dat de voorpagina elke ochtend
+    de aanbiedingen toont en dat je er maar moet kijken of deze soort ertussen
+    staat. Dat is geen inhoud, dat is een stramien. Dit is het enige cijfer dat
+    deze site over een soort heeft en dat nergens anders bestaat.
+
+    Let op het meetvenster. De telling begon op 22 juli 2026, dus een soort
+    waarvan het seizoen daarbuiten valt staat niet op nul omdat hij nooit in de
+    aanbieding is, maar omdat we nog niet gekeken hebben. Dat verschil moet de
+    pagina maken, anders staat er iets onwaars over asperges."""
+    if not aanbod:
+        return ""
+    naam = soort["naam"]
+    dagen, totaal = aanbod["per_soort"].get(naam, 0), aanbod["dagen"]
+    gemeten = set(aanbod["gemeten_maanden"])
+    overlap = gemeten & set(soort["maanden"])
+    van, tot = leesbare_dag(aanbod["van"]), leesbare_dag(aanbod["tot"])
+
+    if dagen:
+        deel = (f"<strong>{naam} stond op {dagen} van de {totaal} gemeten dagen</strong> "
+                f"ergens in de aanbieding, bij welke supermarkt dan ook.")
+    elif overlap:
+        deel = (f"In {totaal} gemeten dagen stond er <strong>geen enkele keer</strong> "
+                f"biologische {esc(naam.lower())} in de aanbieding, ook niet in "
+                f"{'zijn' if not meervoud(naam) else 'hun'} eigen seizoen.")
+    else:
+        deel = (f"Het seizoen van {esc(naam.lower())} valt buiten de periode die tot "
+                f"nu toe gemeten is, dus hierover valt nog niets te zeggen.")
+
+    return f"""
+  <section class="group">
+    <div class="group-title"><h2>Hoe vaak in de aanbieding</h2></div>
+    <div class="prose">
+      <p>{deel}</p>
+      <p class="bronregel">Geteld van {van} tot en met {tot}. Op
+      <a href="/">de voorpagina</a> staan de aanbiedingen van vandaag, op
+      <a href="/cijfers/">de cijferpagina</a> de tellingen over alle soorten.</p>
+    </div>
+  </section>
+"""
+
+
 def slug(naam):
     """'Nieuwe aardappelen' -> 'nieuwe-aardappelen'. Geen soort heet als een
     maand, en main() controleert dat ook, want dan zouden twee pagina's
@@ -502,7 +570,7 @@ def jaarbalk(maanden):
             + "\n".join(vakjes) + "\n  </nav>")
 
 
-def productpagina(soort, alle, data, residu):
+def productpagina(soort, alle, data, residu, aanbod=None):
     naam = soort["naam"]
     s = slug(naam)
     url = f"{BASIS_URL}/{s}/"
@@ -566,15 +634,7 @@ def productpagina(soort, alle, data, residu):
     </ul>
   </section>
 {residublok}
-  <section class="group">
-    <div class="group-title"><h2>Nu in de aanbieding?</h2></div>
-    <div class="prose">
-      <p>Op <a href="/">de voorpagina</a> staan elke ochtend de lopende
-      biologische aanbiedingen van tien supermarkten. Staat er bio
-      {esc(naam.lower())} tussen, dan zie je het daar.</p>
-    </div>
-  </section>
-
+{aanbodblok(soort, aanbod)}
   <section class="group">
     <div class="group-title"><h2>Ook in dezelfde maanden</h2></div>
     <div class="grid grid-maanden">
@@ -879,7 +939,13 @@ def main():
 
     paginas = [overzichtspagina(data, alle), overpagina(data), cijferpagina()]
     paginas += [maandpagina(data, i, residu) for i in range(12)]
-    paginas += [productpagina(s, alle, data, residu) for s in alle.values()]
+    aanbod = aanbod_lezen()
+    if aanbod:
+        print(f"aanbod_per_soort.json: {aanbod['dagen']} gemeten dagen "
+              f"t/m {aanbod['tot']}")
+    else:
+        print("aanbod_per_soort.json ontbreekt; het aanbodblok blijft weg")
+    paginas += [productpagina(s, alle, data, residu, aanbod) for s in alle.values()]
 
     for p in paginas:
         n = schrijf(p, sjabloon)
