@@ -107,7 +107,11 @@ print("\ngegenereerde pagina's")
 paginas = sorted(HIER.glob("seizoen/*/index.html")) + [
     HIER / "seizoen" / "index.html", HIER / "over" / "index.html"]
 paginas = [p for p in paginas if p.exists()]
-keur("er zijn veertien pagina's", len(paginas) == 14, f"{len(paginas)}")
+# Twaalf maanden, /seizoen/, /over/, en één pagina per soort in de data.
+_soorten = {p["naam"] for m in json.loads((HIER / "seizoen" / "seizoensdata.json")
+            .read_text(encoding="utf-8"))["maanden"] for p in m["groente"] + m["fruit"]}
+keur("er is een pagina per maand en per soort",
+     len(paginas) == 14 + len(_soorten), f"{len(paginas)} i.p.v. {14 + len(_soorten)}")
 
 zonder = []
 kapot = []
@@ -211,6 +215,14 @@ zonder_teller = [p.parent.name for p in paginas
 keur("elke gegenereerde pagina heeft de bezoekersteller",
      not zonder_teller, ", ".join(zonder_teller))
 keur("de voorpagina heeft hem ook", TELLER in voor)
+
+# LinkedIn plakt ?trk=... aan elke link en GoatCounter telde dat als een losse
+# pagina. Het pad gaat zonder querystring; de campagne leest GoatCounter los.
+PAD = "window.goatcounter = { path:"
+keur("de teller telt het pad zonder querystring, overal",
+     PAD in voor and all(PAD in p.read_text(encoding="utf-8") for p in paginas))
+keur("en die instelling staat vóór count.js",
+     voor.index(PAD) < voor.index(TELLER))
 
 # /cijfers/ hing aan een enkele link in de voettekst van de voorpagina. Een
 # pagina waar vrijwel niets naartoe wijst, krijgt bij een zoekmachine weinig

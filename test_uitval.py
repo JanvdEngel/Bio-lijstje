@@ -174,7 +174,7 @@ try:
     _requests.put = lambda *a, **k: NepAntwoord401()
     gelukt, totaal = bio.publish_to_github()
     keur("een verlopen token geeft nul geslaagde bestanden", gelukt == 0)
-    keur("maar wel het aantal dat het had moeten zijn", totaal == 3, str(totaal))
+    keur("maar wel het aantal dat het had moeten zijn", totaal == len(bio.GITHUB_PUBLISH_FILES), str(totaal))
     keur("gelukt is niet gelijk aan totaal, dus de sensor blijft staan",
          gelukt != totaal)
 finally:

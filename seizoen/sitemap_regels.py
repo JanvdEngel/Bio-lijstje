@@ -3,7 +3,7 @@
 
     python seizoen/sitemap_regels.py
 
-Handmatig bijhouden van dertien URL's naast een generator die ze produceert is
+Handmatig bijhouden van tientallen URL's naast een generator die ze produceert is
 vragen om een sitemap die achterloopt. Dit leest dezelfde bron.
 """
 
@@ -41,6 +41,20 @@ for m in data["maanden"]:
     regels += [
         "  <url>",
         f'    <loc>https://hetbiolijstje.nl/seizoen/{m["maand"]}/</loc>',
+        f"    <lastmod>{GEBOUWD}</lastmod>",
+        "    <changefreq>yearly</changefreq>",
+        "    <priority>0.6</priority>",
+        "  </url>",
+    ]
+# Eén pagina per soort, dezelfde lijst als bouw_paginas.py maakt.
+import sys
+sys.path.insert(0, str(WORTEL / "seizoen"))
+from bouw_paginas import slug, soorten  # noqa: E402
+
+for naam in sorted(soorten(data), key=str.lower):
+    regels += [
+        "  <url>",
+        f"    <loc>https://hetbiolijstje.nl/seizoen/{slug(naam)}/</loc>",
         f"    <lastmod>{GEBOUWD}</lastmod>",
         "    <changefreq>yearly</changefreq>",
         "    <priority>0.6</priority>",

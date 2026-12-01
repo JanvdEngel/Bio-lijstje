@@ -13,6 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <title>Seizoenswijzer — welke groente en fruit zijn nu van het seizoen?</title>
 <meta name="description" content="Per maand welke groente en welk fruit in Nederland van het seizoen zijn: vers geoogst of uit de bewaring van een Nederlandse oogst, met bewaartip per product.">
+<link rel="alternate" type="application/atom+xml" title="Het Bio Lijstje — elke ochtend de bio-aanbiedingen" href="/feed.xml">
 <link rel="canonical" href="https://hetbiolijstje.nl/seizoen/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Seizoenswijzer","url":"https://hetbiolijstje.nl/seizoen/","inLanguage":"nl-NL","isPartOf":{"@type":"WebSite","name":"Het Bio Lijstje","url":"https://hetbiolijstje.nl/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Aanbiedingen","item":"https://hetbiolijstje.nl/"},{"@type":"ListItem","position":2,"name":"Seizoenswijzer","item":"https://hetbiolijstje.nl/seizoen/"}]},"mainEntity":{"@type":"ItemList","name":"De twaalf maanden","numberOfItems":12,"itemListElement":[{"@type":"ListItem","position":1,"name":"Januari","item":"https://hetbiolijstje.nl/seizoen/januari/"},{"@type":"ListItem","position":2,"name":"Februari","item":"https://hetbiolijstje.nl/seizoen/februari/"},{"@type":"ListItem","position":3,"name":"Maart","item":"https://hetbiolijstje.nl/seizoen/maart/"},{"@type":"ListItem","position":4,"name":"April","item":"https://hetbiolijstje.nl/seizoen/april/"},{"@type":"ListItem","position":5,"name":"Mei","item":"https://hetbiolijstje.nl/seizoen/mei/"},{"@type":"ListItem","position":6,"name":"Juni","item":"https://hetbiolijstje.nl/seizoen/juni/"},{"@type":"ListItem","position":7,"name":"Juli","item":"https://hetbiolijstje.nl/seizoen/juli/"},{"@type":"ListItem","position":8,"name":"Augustus","item":"https://hetbiolijstje.nl/seizoen/augustus/"},{"@type":"ListItem","position":9,"name":"September","item":"https://hetbiolijstje.nl/seizoen/september/"},{"@type":"ListItem","position":10,"name":"Oktober","item":"https://hetbiolijstje.nl/seizoen/oktober/"},{"@type":"ListItem","position":11,"name":"November","item":"https://hetbiolijstje.nl/seizoen/november/"},{"@type":"ListItem","position":12,"name":"December","item":"https://hetbiolijstje.nl/seizoen/december/"}]}}</script>
 <meta property="og:type" content="website">
@@ -419,6 +420,52 @@
     background:var(--line);
   }
 
+  /* ---- Soortpagina's (/seizoen/pompoen/ enz.) ------------------------------
+     De naam op een kaart is nu een link naar die pagina. Hij moet blijven
+     lezen als een naam, niet als een blauwe link midden in een kaart. */
+  a.name-text{ color:inherit; text-decoration:none; }
+  @media (hover: hover){
+    a.name-text:hover{ color:var(--harvest); text-decoration:underline; text-underline-offset:2px; }
+  }
+  a.name-text:focus-visible{ outline:2px solid var(--leaf); outline-offset:2px; }
+
+  .antwoord{ color:var(--text); font-size:1.05rem; }
+
+  /* Twaalf vakjes: waar het seizoen valt in één oogopslag. Elk vakje is een
+     link naar die maand; 12 x 24px past op een telefoon van 320px. */
+  .jaarbalk{
+    display:grid; grid-template-columns:repeat(12, minmax(0,1fr));
+    gap:3px; max-width:600px; margin:0 auto 30px;
+  }
+  .vak{
+    min-height:44px; border-radius:6px;
+    display:flex; align-items:center; justify-content:center;
+    border:1px solid var(--line); color:var(--muted);
+    font-family:'Space Mono', monospace; font-size:10.5px;
+    text-decoration:none; text-transform:lowercase;
+  }
+  .vak.aan{ background:var(--leaf); border-color:var(--leaf); color:var(--bg); font-weight:700; }
+  .vak.is-nu{ box-shadow:0 0 0 2px var(--harvest); }
+  .vak:focus-visible{ outline:2px solid var(--harvest); outline-offset:2px; }
+  @media (max-width:420px){ .vak{ font-size:9px; } }
+
+  .tijdlijn{ list-style:none; margin:0 auto; padding:0; max-width:62ch; }
+  .tijdlijn li{
+    display:grid; grid-template-columns:7.5rem 1fr; gap:12px;
+    padding:9px 0; border-bottom:1px solid var(--line); line-height:1.5;
+  }
+  .tijdlijn li:last-child{ border-bottom:0; }
+  .tijdlijn a{ color:var(--harvest); text-decoration:none; font-weight:500; }
+  .tijdlijn span{ color:var(--muted); }
+
+  .soortenlijst{
+    list-style:none; margin:0; padding:0;
+    columns:3 10rem; column-gap:18px;
+  }
+  .soortenlijst li{ padding:5px 0; break-inside:avoid; }
+  .soortenlijst a{ color:var(--text); text-decoration:none; border-bottom:1px solid var(--line); }
+  @media (hover: hover){ .soortenlijst a:hover{ color:var(--harvest); border-color:var(--harvest); } }
+
   .grid{
     display:grid;
     grid-template-columns:repeat(2, minmax(0, 1fr));
@@ -600,6 +647,66 @@
     </div>
   </section>
 
+  <section class="group" id="soorten">
+    <div class="group-title"><h2>Per soort</h2><span class="count">54 soorten</span></div>
+    <ul class="soortenlijst">
+      <li><a href="/seizoen/aardbei/">Aardbei</a></li>
+      <li><a href="/seizoen/andijvie/">Andijvie</a></li>
+      <li><a href="/seizoen/appel/">Appel</a></li>
+      <li><a href="/seizoen/asperges/">Asperges</a></li>
+      <li><a href="/seizoen/aubergine/">Aubergine</a></li>
+      <li><a href="/seizoen/blauwe-bessen/">Blauwe bessen</a></li>
+      <li><a href="/seizoen/bleekselderij/">Bleekselderij</a></li>
+      <li><a href="/seizoen/bloemkool/">Bloemkool</a></li>
+      <li><a href="/seizoen/boerenkool/">Boerenkool</a></li>
+      <li><a href="/seizoen/bosui/">Bosui</a></li>
+      <li><a href="/seizoen/braam/">Braam</a></li>
+      <li><a href="/seizoen/broccoli/">Broccoli</a></li>
+      <li><a href="/seizoen/courgette/">Courgette</a></li>
+      <li><a href="/seizoen/doperwten/">Doperwten</a></li>
+      <li><a href="/seizoen/druif/">Druif</a></li>
+      <li><a href="/seizoen/framboos/">Framboos</a></li>
+      <li><a href="/seizoen/kersen/">Kersen</a></li>
+      <li><a href="/seizoen/knolselderij/">Knolselderij</a></li>
+      <li><a href="/seizoen/komkommer/">Komkommer</a></li>
+      <li><a href="/seizoen/koolraap/">Koolraap</a></li>
+      <li><a href="/seizoen/koolrabi/">Koolrabi</a></li>
+      <li><a href="/seizoen/kropsla/">Kropsla</a></li>
+      <li><a href="/seizoen/lente-ui/">Lente-ui</a></li>
+      <li><a href="/seizoen/mais/">Mais</a></li>
+      <li><a href="/seizoen/nectarine/">Nectarine</a></li>
+      <li><a href="/seizoen/nieuwe-aardappelen/">Nieuwe aardappelen</a></li>
+      <li><a href="/seizoen/paprika/">Paprika</a></li>
+      <li><a href="/seizoen/pastinaak/">Pastinaak</a></li>
+      <li><a href="/seizoen/peer/">Peer</a></li>
+      <li><a href="/seizoen/perzik/">Perzik</a></li>
+      <li><a href="/seizoen/pompoen/">Pompoen</a></li>
+      <li><a href="/seizoen/prei/">Prei</a></li>
+      <li><a href="/seizoen/pruim/">Pruim</a></li>
+      <li><a href="/seizoen/raapstelen/">Raapstelen</a></li>
+      <li><a href="/seizoen/rabarber/">Rabarber</a></li>
+      <li><a href="/seizoen/radijs/">Radijs</a></li>
+      <li><a href="/seizoen/rode-biet/">Rode biet</a></li>
+      <li><a href="/seizoen/rode-kool/">Rode kool</a></li>
+      <li><a href="/seizoen/savooiekool/">Savooiekool</a></li>
+      <li><a href="/seizoen/snijboon/">Snijboon</a></li>
+      <li><a href="/seizoen/sperzieboon/">Sperzieboon</a></li>
+      <li><a href="/seizoen/spinazie/">Spinazie</a></li>
+      <li><a href="/seizoen/spitskool/">Spitskool</a></li>
+      <li><a href="/seizoen/spruitjes/">Spruitjes</a></li>
+      <li><a href="/seizoen/tomaat/">Tomaat</a></li>
+      <li><a href="/seizoen/tuinbonen/">Tuinbonen</a></li>
+      <li><a href="/seizoen/ui/">Ui</a></li>
+      <li><a href="/seizoen/veldsla/">Veldsla</a></li>
+      <li><a href="/seizoen/venkel/">Venkel</a></li>
+      <li><a href="/seizoen/walnoot/">Walnoot</a></li>
+      <li><a href="/seizoen/winterpostelein/">Winterpostelein</a></li>
+      <li><a href="/seizoen/winterwortel/">Winterwortel</a></li>
+      <li><a href="/seizoen/witlof/">Witlof</a></li>
+      <li><a href="/seizoen/witte-kool/">Witte kool</a></li>
+    </ul>
+  </section>
+
 
   <footer>
     Van het seizoen betekent hier: nu in Nederland geoogst, of uit de bewaring van een eerdere Nederlandse oogst. Een enkele soort komt in de piekmaanden uit Zuid-Europa; dat staat dan in de tip bij het product.<br>Residucijfers uit de <a href="https://www.pan-netherlands.org/eetwijzer/" rel="noopener">PesticidenEetwijzer</a> van PAN-NL. Geen live databron.<br><a href="/cijfers/">Cijfers</a> &middot; <a href="/over/">Over deze site en de bronnen</a>
@@ -636,6 +743,16 @@ if (stempel && Number(stempel.dataset.maand) === dezeMaand) {
   tag.className = 'tag';
   tag.textContent = 'Nu in het schap';
   stempel.appendChild(tag);
+}
+
+/* Op een soortpagina hetzelfde, maar dan "is deze soort nu van het seizoen". */
+const soort = document.querySelector('.soort-stempel[data-seizoen]');
+if (soort) {
+  const nu = soort.dataset.seizoen.split(' ').map(Number).includes(dezeMaand);
+  const tag = document.createElement('span');
+  tag.className = nu ? 'tag' : 'tag past';
+  tag.textContent = nu ? 'Nu van het seizoen' : 'Nu niet van het seizoen';
+  soort.appendChild(tag);
 }
 
 /* ---- Licht/donker: zie de toelichting bij het palet ---------------------- */
@@ -681,6 +798,12 @@ if ('serviceWorker' in navigator) {
      Geen eigen filter nodig: count.js weigert zelf al te tellen op localhost,
      op een privé-IP (192.168.x), vanaf file:, in een iframe, en als
      localStorage 'skipgc' aan staat. -->
+<!-- Het pad zonder querystring. LinkedIn plakt ?trk=... aan elke link, en
+     GoatCounter telde dat als een aparte pagina ("/?trk=feed_main-..."). De
+     campagne gaat niet verloren: count.js stuurt location.search los mee, en
+     GoatCounter haalt utm_campaign, campaign en ref daar zelf uit. Zo staat
+     een LinkedIn-post onder Campaigns en niet als losse pagina. -->
+<script>window.goatcounter = { path: function () { return location.pathname || '/'; } };</script>
 <script data-goatcounter="https://hetbiolijstje.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>
 </body>

@@ -11,6 +11,7 @@
      is gebeurd staat er niets: liever geen JSON-LD dan JSON-LD met een lege
      lijst of een verzonnen datum erin. -->
 <!--/JSONLD-->
+<link rel="alternate" type="application/atom+xml" title="Het Bio Lijstje — elke ochtend de bio-aanbiedingen" href="/feed.xml">
 <link rel="canonical" href="https://hetbiolijstje.nl/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hetbiolijstje.nl/">
@@ -572,7 +573,10 @@
   Prijzen zijn indicatief; controleer ze in de winkel.<br>
   Aanbiedingen via <a href="https://www.prijsprofeet.nl/" style="color:inherit">PrijsProfeet</a> &middot;
   <a href="/cijfers/" style="color:inherit">cijfers</a> &middot;
-  <a href="/over/" style="color:inherit">over deze site</a>
+  <a href="/over/" style="color:inherit">over deze site</a><br>
+  <!-- De feed is de manier om terug te komen zonder het te hoeven onthouden.
+       Geen account en geen mailinglijst: zie schrijf_feed() in de engine. -->
+  Elke ochtend in je feedlezer: <a href="/feed.xml" style="color:inherit">volg via RSS</a>
 </footer>
 
 <script>
@@ -860,6 +864,12 @@ if ('serviceWorker' in navigator) {
 <!-- GoatCounter: privacyvriendelijke bezoekersstatistiek (geen cookies, geen
      persoonsgegevens). Expliciet https i.p.v. protocol-relatief //, zodat het
      script ook versleuteld laadt zolang de site nog via http bereikbaar is. -->
+<!-- Het pad zonder querystring. LinkedIn plakt ?trk=... aan elke link, en
+     GoatCounter telde dat als een aparte pagina ("/?trk=feed_main-..."). De
+     campagne gaat niet verloren: count.js stuurt location.search los mee, en
+     GoatCounter haalt utm_campaign, campaign en ref daar zelf uit. Zo staat
+     een LinkedIn-post onder Campaigns en niet als losse pagina. -->
+<script>window.goatcounter = { path: function () { return location.pathname || '/'; } };</script>
 <script data-goatcounter="https://hetbiolijstje.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>
 </body>

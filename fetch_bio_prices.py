@@ -551,7 +551,8 @@ WWW_DIR = Path(__file__).parent / "www"
 # lokale pagina (http://<pi-ip>:8099) zien, kopieer ze dan alsnog naar
 # /local_apps/bio_bord/www/ en draai een rebuild — maar vergeten kan de publieke
 # site niet meer stukmaken.
-GITHUB_PUBLISH_FILES = ["index.html", "data/bio_prices.json", "cijfers/index.html"]
+# feed.xml kwam er in december 2026 bij; zie schrijf_feed().
+GITHUB_PUBLISH_FILES = ["index.html", "data/bio_prices.json", "cijfers/index.html", "feed.xml"]
 
 # index.html wordt gegenereerd uit template.html, en template.html wordt door dit
 # script nooit aangeraakt. Die scheiding is er met een reden: eerder was
@@ -1574,6 +1575,100 @@ def schrijf_index_html(aanbiedingen, bijgewerkt):
         log.warning(f"index.html schrijven mislukt ({e})")
 
 
+# ---------------------------------------------------------------------------
+# De feed: een reden om terug te komen zonder dat iemand iets hoeft te onthouden
+# ---------------------------------------------------------------------------
+# De bezoekcijfers lieten pieken zien na een post en daarna een vlakke lijn:
+# mensen vonden de site wel, maar kwamen niet uit zichzelf terug. Een feed is
+# het kleinste dat daaraan iets doet zonder dat er een account, een
+# mailinglijst of een adressenbestand bij komt — ik verzamel nog steeds niets.
+# Wie mail wil, zet hem in een rss-naar-mail-dienst; wie een feedlezer heeft,
+# ziet elke ochtend het lijstje van die dag.
+#
+# Eén item per dag, met de datum in het id. De feed bevat alleen vandaag: een
+# lezer bewaart de eerdere items zelf, en zo houdt dit script geen nieuwe
+# geschiedenis bij (zie GITHUB_PUBLISH_FILES en .gitignore over waarom dat
+# ertoe doet).
+FEED_OUTPUT = Path(__file__).parent / "www" / "feed.xml"
+SITE_URL = "https://hetbiolijstje.nl/"
+
+
+def _xml_escape(tekst):
+    return (str(tekst).replace("&", "&amp;").replace("<", "&lt;")
+            .replace(">", "&gt;").replace('"', "&quot;"))
+
+
+def feed_xml(aanbiedingen, bijgewerkt):
+    """De Atom-feed als tekst. Los van het schrijven, zodat de test hem kan
+    lezen zonder bestanden aan te raken."""
+    try:
+        stip = datetime.fromisoformat(bijgewerkt)
+    except (TypeError, ValueError):
+        stip = datetime.now()
+    # Atom wil een tijdzone. De Pi draait op Nederlandse tijd; astimezone()
+    # zonder argument neemt die over, inclusief zomertijd.
+    tijd = stip.replace(microsecond=0).astimezone().isoformat()
+    dag = stip.date().isoformat()
+
+    met = {w: v for w, v in aanbiedingen.items() if v}
+    totaal = sum(len(v) for v in met.values())
+    if totaal:
+        titel = (f"Bio in de aanbieding op {_leesbare_dag(dag)}: {totaal} "
+                 f"{'aanbieding' if totaal == 1 else 'aanbiedingen'} bij "
+                 f"{_telwoord(len(met))} {'winkel' if len(met) == 1 else 'winkels'}")
+    else:
+        titel = f"Bio in de aanbieding op {_leesbare_dag(dag)}: vandaag niets"
+
+    blokken = []
+    for winkel, items in met.items():
+        regels = []
+        for it in items:
+            prijs = _euro(it["actieprijs"]) if it.get("actieprijs") is not None else ""
+            was = (f" (was {_euro(it['normale_prijs'])})"
+                   if it.get("normale_prijs") and it.get("actieprijs") is not None
+                   and it["normale_prijs"] > it["actieprijs"] else "")
+            # Dezelfde regel als op de pagina: een stapelkorting staat erbij,
+            # anders leest de prijs als de prijs van één stuk.
+            mits = (f", vanaf {it['vanaf']} stuks" if it.get("vanaf")
+                    else (f", {it['voorwaarde']}" if it.get("voorwaarde") else ""))
+            regels.append(f"<li>{_html_escape(it['naam'])} — {prijs}{was}{_html_escape(mits)}</li>")
+        blokken.append(f"<h3>{_html_escape(winkel)}</h3><ul>{''.join(regels)}</ul>")
+    inhoud = ("".join(blokken) if blokken else "<p>Vandaag geen biologische groente- of fruitaanbiedingen gevonden.</p>")
+    inhoud += (f'<p><a href="{SITE_URL}?utm_campaign=feed">Bekijk het lijstje op hetbiolijstje.nl</a>. '
+               "Prijzen zijn indicatief; controleer in de winkel.</p>")
+
+    return (
+        '<?xml version="1.0" encoding="utf-8"?>\n'
+        '<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="nl">\n'
+        "  <title>Het Bio Lijstje</title>\n"
+        "  <subtitle>Elke ochtend de biologische groente- en fruitaanbiedingen "
+        "van de Nederlandse supermarkten.</subtitle>\n"
+        f'  <link href="{SITE_URL}" rel="alternate"/>\n'
+        f'  <link href="{SITE_URL}feed.xml" rel="self"/>\n'
+        f"  <id>{SITE_URL}</id>\n"
+        f"  <updated>{tijd}</updated>\n"
+        "  <author><name>Het Bio Lijstje</name></author>\n"
+        f"  <icon>{SITE_URL}icon.png</icon>\n"
+        "  <entry>\n"
+        f"    <title>{_xml_escape(titel)}</title>\n"
+        f'    <link href="{SITE_URL}?utm_campaign=feed" rel="alternate"/>\n'
+        f"    <id>tag:hetbiolijstje.nl,{dag}:aanbiedingen</id>\n"
+        f"    <updated>{tijd}</updated>\n"
+        f'    <content type="html">{_xml_escape(inhoud)}</content>\n'
+        "  </entry>\n"
+        "</feed>\n"
+    )
+
+
+def schrijf_feed(aanbiedingen, bijgewerkt):
+    try:
+        FEED_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+        FEED_OUTPUT.write_text(feed_xml(aanbiedingen, bijgewerkt), encoding="utf-8")
+        log.info("feed.xml geschreven")
+    except OSError as e:
+        log.warning(f"feed.xml schrijven mislukt ({e})")
+
+
 def meld_aan_home_assistant(bijgewerkt, winkelstatus, aantal):
     """Zet de tijd van de laatst geslaagde publicatie in
     sensor.bio_lijstje_bijgewerkt.
@@ -2535,6 +2630,12 @@ def main():
         schrijf_index_html(aanbiedingen, resultaat["laatst_bijgewerkt"])
     except Exception as e:
         log.warning(f"index.html genereren mislukt ({e}); vorige versie blijft staan")
+
+    # De feed is ook een extraatje en mag de lijst evenmin tegenhouden.
+    try:
+        schrijf_feed(aanbiedingen, resultaat["laatst_bijgewerkt"])
+    except Exception as e:
+        log.warning(f"feed.xml genereren mislukt ({e}); vorige versie blijft staan")
 
     # Losstaand afgeschermd, net als hierboven: de cijferpagina is een extraatje
     # bovenop de lijst en mag hem niet tegenhouden.

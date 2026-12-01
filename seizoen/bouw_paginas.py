@@ -4,10 +4,11 @@ Bouwt de statische pagina's uit één databron en één sjabloon.
 
     python seizoen/bouw_paginas.py
 
-Uit `seizoensdata.json` en `_sjabloon.html` komen veertien bestanden:
+Uit `seizoensdata.json` en `_sjabloon.html` komen deze bestanden:
 
     seizoen/index.html            overzicht met twaalf maandkaarten
     seizoen/<maand>/index.html    twaalf maandpagina's
+    seizoen/<soort>/index.html    één pagina per soort (wanneer van het seizoen)
     over/index.html               over de site, de bronnen en het contact
 
 Waarom gegenereerd en niet met de hand: twaalf pagina's die dezelfde kop, CSS
@@ -208,9 +209,12 @@ def kaart(product, residu):
             f'dat {vergelijk}. Bron: PesticidenEetwijzer van PAN-NL, '
             f'NVWA-data 2023–2025.</p>'
         )
+    # De naam linkt naar de eigen pagina van de soort. Zo verwijzen de twaalf
+    # maandpagina's samen naar alle soortpagina's, en die andersom terug.
     return (
         '      <div class="card">\n'
-        f'        <p class="item-name"><span class="name-text">{esc(product["naam"])}</span>{vlag}</p>\n'
+        f'        <p class="item-name"><a class="name-text" href="/seizoen/{slug(product["naam"])}/">'
+        f'{esc(product["naam"])}</a>{vlag}</p>\n'
         f'        <p class="item-tip">{esc(product["tip"])}</p>'
         f'{regel}{uitleg}\n'
         '      </div>'
@@ -313,7 +317,7 @@ def maandpagina(data, index, residu):
     }
 
 
-def overzichtspagina(data):
+def overzichtspagina(data, alle):
     maanden = data["maanden"]
     kaarten = []
     for i, m in enumerate(maanden):
@@ -334,7 +338,8 @@ def overzichtspagina(data):
         'maand voor maand. Kies een maand voor de volledige lijst, met een tip per soort.</p>\n\n'
         '  <section class="group">\n'
         '    <div class="grid grid-maanden">\n' + "\n".join(kaarten) + "\n    </div>\n"
-        '  </section>\n'
+        '  </section>\n\n'
+        + soortenlijst(alle)
     )
     return {
         "pad": HIER / "index.html",
@@ -371,6 +376,262 @@ def overzichtspagina(data):
         "voetnoot": voetnoot_seizoen(data["seizoensregel"]),
         "inhoud": inhoud,
     }
+
+
+# ---------------------------------------------------------------------------
+# Eén pagina per soort
+# ---------------------------------------------------------------------------
+# Waarom: de bezoekers die via een zoekmachine of een AI-assistent binnenkomen,
+# vragen niet "wat is er in oktober" maar "wanneer is pompoen van het seizoen".
+# Op die vraag had de site geen pagina; het antwoord stond verspreid over acht
+# maandpagina's. Nieuwe data is er niet voor nodig: alles hieronder komt uit
+# dezelfde seizoensdata.json, alleen per soort gelezen in plaats van per maand.
+
+MAANDEN = ["januari", "februari", "maart", "april", "mei", "juni", "juli",
+           "augustus", "september", "oktober", "november", "december"]
+
+
+def slug(naam):
+    """'Nieuwe aardappelen' -> 'nieuwe-aardappelen'. Geen soort heet als een
+    maand, en main() controleert dat ook, want dan zouden twee pagina's
+    hetzelfde adres krijgen."""
+    s = naam.lower().replace("ë", "e").replace("é", "e")
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+
+
+def soorten(data):
+    """Draait de kalender om: per soort de maanden en de tip van elke maand."""
+    uit = {}
+    for m in data["maanden"]:
+        for categorie in ("groente", "fruit"):
+            for p in m[categorie]:
+                s = uit.setdefault(p["naam"], {"naam": p["naam"], "categorie": categorie,
+                                                "maanden": [], "tips": {}})
+                s["maanden"].append(m["nummer"])
+                s["tips"][m["nummer"]] = p["tip"]
+    return uit
+
+
+def reeksen(maanden):
+    """Aaneengesloten reeksen over de jaargrens heen: [1,2,3,10,11,12] is één
+    reeks oktober–maart, niet twee. Elke reeks is een lijst maandnummers in
+    volgorde."""
+    rest = set(maanden)
+    if len(rest) == 12:
+        return [list(range(1, 13))]
+    uit = []
+    while rest:
+        # Begin bij een maand waarvan de vorige maand er niet bij hoort.
+        start = min(n for n in rest if ((n - 2) % 12) + 1 not in rest)
+        reeks, n = [], start
+        while n in rest:
+            reeks.append(n)
+            rest.discard(n)
+            n = n % 12 + 1
+        uit.append(reeks)
+    return uit
+
+
+def periode(maanden):
+    """De zin die de zoekvraag beantwoordt, met het voorzetsel erbij:
+    "van augustus tot en met maart", "in juni", "van maart tot en met mei en
+    in september"."""
+    if len(set(maanden)) == 12:
+        return "het hele jaar"
+    stukken = []
+    for r in reeksen(maanden):
+        namen = [MAANDEN[n - 1] for n in r]
+        if len(r) >= 3:
+            stukken.append(f"van {namen[0]} tot en met {namen[-1]}")
+        elif len(r) == 2:
+            stukken.append(f"in {namen[0]} en {namen[1]}")
+        else:
+            stukken.append(f"in {namen[0]}")
+    if len(stukken) == 1:
+        return stukken[0]
+    # "in oktober en in december" leest stroef; dan één keer "in".
+    if all(s.startswith("in ") and " en " not in s for s in stukken):
+        namen = [s[3:] for s in stukken]
+        return "in " + ", ".join(namen[:-1]) + " en " + namen[-1]
+    return ", ".join(stukken[:-1]) + " en " + stukken[-1]
+
+
+def verwanten(soort, alle, aantal=6):
+    """Soorten die het meest in dezelfde maanden vallen. Eerst uit dezelfde
+    categorie: wie pompoen zoekt, heeft meer aan pastinaak dan aan peren."""
+    eigen = set(soort["maanden"])
+    scores = []
+    for s in alle.values():
+        if s["naam"] == soort["naam"]:
+            continue
+        ander = set(s["maanden"])
+        overlap = len(eigen & ander) / len(eigen | ander)
+        if overlap == 0:
+            continue
+        scores.append((s["categorie"] != soort["categorie"], -overlap, s["naam"]))
+    return [alle[n] for _, _, n in sorted(scores)[:aantal]]
+
+
+# Kersen ZIJN van het seizoen, pompoen IS het. Met de hand, want een regel op
+# de uitgang gaat mis: pompoen eindigt ook op -en. Een nieuwe meervoudige soort
+# in de data hoort hier dus bij; controleer_seizoen.py mag dat niet afdwingen,
+# want dat kan het niet weten.
+MEERVOUD = {"Asperges", "Blauwe bessen", "Doperwten", "Kersen",
+            "Nieuwe aardappelen", "Raapstelen", "Spruitjes", "Tuinbonen"}
+
+
+def meervoud(naam):
+    return naam in MEERVOUD
+
+
+def jaarbalk(maanden):
+    """Twaalf vakjes, elk een link naar die maandpagina. data-maand laat het
+    bestaande scriptje de huidige maand markeren."""
+    vakjes = []
+    for i, naam in enumerate(MAANDEN, start=1):
+        aan = i in maanden
+        klasse = "vak aan" if aan else "vak"
+        staat = "van het seizoen" if aan else "niet van het seizoen"
+        vakjes.append(
+            f'    <a class="{klasse}" href="/seizoen/{naam}/" data-maand="{i}" '
+            f'title="{esc(naam.capitalize())}: {staat}">'
+            f'<span aria-hidden="true">{naam[:3]}</span>'
+            f'<span class="sr">{esc(naam)}: {staat}</span></a>'
+        )
+    return ('  <nav class="jaarbalk" aria-label="Seizoen per maand">\n'
+            + "\n".join(vakjes) + "\n  </nav>")
+
+
+def productpagina(soort, alle, data, residu):
+    naam = soort["naam"]
+    s = slug(naam)
+    url = f"{BASIS_URL}/{s}/"
+    wanneer = periode(soort["maanden"])
+    is_ = "zijn" if meervoud(naam) else "is"
+    antwoord = f"{naam} {is_} in Nederland van het seizoen {wanneer}."
+
+    # Maand voor maand, in de volgorde van het seizoen zelf: bij pompoen
+    # begint dat in augustus, niet in januari.
+    volgorde = [n for r in reeksen(soort["maanden"]) for n in r]
+    regels = "\n".join(
+        f'      <li><a href="/seizoen/{MAANDEN[n - 1]}/">{MAANDEN[n - 1].capitalize()}</a>'
+        f' <span>{esc(soort["tips"][n])}</span></li>'
+        for n in volgorde
+    )
+
+    r = residu.get(naam)
+    residublok = ""
+    if r:
+        getal = f'{r["residuen"]:.1f}'.replace(".", ",")
+        vergelijk = f'{r["gemiddelde"]:.1f}'.replace(".", ",")
+        residublok = f"""
+  <section class="group">
+    <div class="group-title"><h2>Bestrijdingsmiddelen</h2></div>
+    <div class="prose">
+      <p>In monsters van {esc(r["eetwijzer_naam"].lower())} vond de NVWA gemiddeld
+      {getal} verschillende bestrijdingsmiddelen. Voor {r["soort"]} als geheel is
+      dat {vergelijk}: <strong>{OORDEEL[r["oordeel"]]}</strong>.</p>
+      <p class="let-op">Dat gaat over {esc(r["eetwijzer_naam"].lower())} in het
+      algemeen, niet over de biologische variant. Het is een reden om bij deze
+      soort eens naar bio te kijken, geen uitspraak over bio zelf.</p>
+      <p class="bronregel">Bron: <a href="https://www.pan-netherlands.org/eetwijzer/"
+      rel="noopener">PesticidenEetwijzer</a> van PAN-NL, NVWA-data 2023–2025.</p>
+    </div>
+  </section>
+"""
+
+    buren = verwanten(soort, alle)
+    burenkaarten = "\n".join(
+        f'      <a class="card maandkaart" href="/seizoen/{slug(b["naam"])}/">\n'
+        f'        <p class="item-name"><span class="name-text">{esc(b["naam"])}</span></p>\n'
+        f'        <p class="item-tip">{esc(periode(b["maanden"]).capitalize())}</p>\n'
+        f'      </a>'
+        for b in buren
+    )
+
+    inhoud = f"""  <div class="hero">
+    <div class="month-stamp soort-stempel" data-seizoen="{' '.join(map(str, soort['maanden']))}">
+      <h1 class="name">{esc(naam)}</h1>
+    </div>
+  </div>
+
+  <p class="intro antwoord">{esc(antwoord)}</p>
+
+{jaarbalk(soort["maanden"])}
+
+  <section class="group">
+    <div class="group-title"><h2>Maand voor maand</h2></div>
+    <ul class="tijdlijn">
+{regels}
+    </ul>
+  </section>
+{residublok}
+  <section class="group">
+    <div class="group-title"><h2>Nu in de aanbieding?</h2></div>
+    <div class="prose">
+      <p>Op <a href="/">de voorpagina</a> staan elke ochtend de lopende
+      biologische aanbiedingen van tien supermarkten. Staat er bio
+      {esc(naam.lower())} tussen, dan zie je het daar.</p>
+    </div>
+  </section>
+
+  <section class="group">
+    <div class="group-title"><h2>Ook in dezelfde maanden</h2></div>
+    <div class="grid grid-maanden">
+{burenkaarten}
+    </div>
+  </section>
+
+  <p class="verder">
+    <a href="/seizoen/">Seizoenswijzer</a> &middot;
+    <a href="/seizoen/#soorten">alle soorten van a tot z</a>
+  </p>
+"""
+    return {
+        "pad": HIER / s / "index.html",
+        "titel": f"Wanneer {is_} {naam.lower()} van het seizoen? — Seizoenswijzer",
+        "og_titel": f"{naam}: wanneer van het seizoen?",
+        "beschrijving": (
+            f"{antwoord} Per maand een tip, en of er biologisch {naam.lower()} "
+            f"in de aanbieding is."
+        ),
+        "canonical": url,
+        "eyebrow": '<p class="eyebrow">Seizoenswijzer</p>',
+        "sectie": "seizoen",
+        "voetnoot": voetnoot_seizoen(data["seizoensregel"]),
+        "inhoud": inhoud,
+        # Een WebPage met de vraag en het antwoord erin. Geen Product (zie
+        # jsonld()), en geen FAQPage: die rich result is sinds 2023 voorbehouden
+        # aan overheids- en zorgsites, en één vraag is geen FAQ.
+        "jsonld": jsonld({
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "name": f"Wanneer {is_} {naam.lower()} van het seizoen?",
+            "description": antwoord,
+            "url": url,
+            "inLanguage": "nl-NL",
+            "isPartOf": {"@type": "WebSite", "name": "Het Bio Lijstje",
+                         "url": "https://hetbiolijstje.nl/"},
+            "breadcrumb": kruimels(HOOFD, SEIZOEN, (naam, url)),
+            "about": {"@type": "Thing", "name": naam},
+        }),
+    }
+
+
+def soortenlijst(alle):
+    """A tot z op /seizoen/. Hier staat alleen de naam met een link, dus het
+    concurreert niet met de maandpagina's (zie de kop van dit bestand)."""
+    items = "\n".join(
+        f'      <li><a href="/seizoen/{slug(s["naam"])}/">{esc(s["naam"])}</a></li>'
+        for s in sorted(alle.values(), key=lambda s: s["naam"].lower())
+    )
+    return (
+        '  <section class="group" id="soorten">\n'
+        '    <div class="group-title"><h2>Per soort</h2>'
+        f'<span class="count">{len(alle)} soorten</span></div>\n'
+        f'    <ul class="soortenlijst">\n{items}\n    </ul>\n'
+        '  </section>\n'
+    )
 
 
 def cijferpagina():
@@ -534,7 +795,9 @@ def overpagina(data):
     <div class="group-title"><h2>Privacy</h2></div>
     <div class="prose">
       <p>Ik verzamel zelf niets: geen account, geen formulier, geen
-      advertentienetwerk. Wat je hier instelt — het lichte of donkere thema,
+      advertentienetwerk. Wie het lijstje elke ochtend wil zien, kan de
+      <a href="/feed.xml">RSS-feed</a> volgen in een feedlezer; ook daarvoor
+      hoef je mij niets te geven. Wat je hier instelt — het lichte of donkere thema,
       welke winkels je uitzet — blijft in je eigen browser en komt nooit bij
       mij.</p>
 
@@ -607,8 +870,16 @@ def main():
     sjabloon = SJABLOON.read_text(encoding="utf-8")
     residu = residutabel()
 
-    paginas = [overzichtspagina(data), overpagina(data), cijferpagina()]
+    alle = soorten(data)
+    botsing = {slug(n) for n in alle} & (set(MAANDEN) | {"index"})
+    if botsing:
+        sys.exit(f"soortnaam valt samen met een maandpagina: {botsing}")
+    if len({slug(n) for n in alle}) != len(alle):
+        sys.exit("twee soorten krijgen hetzelfde adres")
+
+    paginas = [overzichtspagina(data, alle), overpagina(data), cijferpagina()]
     paginas += [maandpagina(data, i, residu) for i in range(12)]
+    paginas += [productpagina(s, alle, data, residu) for s in alle.values()]
 
     for p in paginas:
         n = schrijf(p, sjabloon)
