@@ -1879,10 +1879,14 @@ def _seizoen_van_de_maand(maand):
 
     Ontbreekt het kalenderbestand, dan geeft dit een lege set en slaat de
     seizoensvergelijking zichzelf over. De lijst is belangrijker dan de
-    statistiek erover."""
+    statistiek erover. Maar het moet wel in het log staan: het bestand zat niet
+    in de Dockerfile en daardoor stond de seizoenstelling achttien dagen stil
+    zonder dat er ergens iets van te zien was."""
     try:
         kalender = json.loads(SEIZOEN_KALENDER_PATH.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
+    except (OSError, json.JSONDecodeError) as e:
+        log.warning(f"seizoenskalender niet gelezen ({SEIZOEN_KALENDER_PATH}: {e}); "
+                    "de seizoenstelling van vandaag wordt overgeslagen")
         return set()
     return set(kalender.get(str(int(maand)), []))
 
