@@ -444,7 +444,12 @@ def aanbodblok(soort, aanbod):
     Let op het meetvenster. De telling begon op 22 juli 2026, dus een soort
     waarvan het seizoen daarbuiten valt staat niet op nul omdat hij nooit in de
     aanbieding is, maar omdat we nog niet gekeken hebben. Dat verschil moet de
-    pagina maken, anders staat er iets onwaars over asperges."""
+    pagina maken, anders staat er iets onwaars over asperges.
+
+    En het venster heeft een gat: van 18 november tot en met 4 december 2026
+    zat de seizoenskalender niet in de container en telde de engine niets mee.
+    Daarom noemt de bronregel het aantal gemeten dagen en niet een periode van
+    dag tot dag — dat laatste zou achttien dagen suggereren die er niet zijn."""
     if not aanbod:
         return ""
     naam = soort["naam"]
@@ -471,7 +476,7 @@ def aanbodblok(soort, aanbod):
     <div class="group-title"><h2>Hoe vaak in de aanbieding</h2></div>
     <div class="prose">
       <p>{deel}</p>
-      <p class="bronregel">Geteld van {van} tot en met {tot}. Op
+      <p class="bronregel">Gemeten op {totaal} dagen tussen {van} en {tot}. Op
       <a href="/">de voorpagina</a> staan de aanbiedingen van vandaag, op
       <a href="/cijfers/">de cijferpagina</a> de tellingen over alle soorten.</p>
     </div>
