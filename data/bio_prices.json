@@ -1,0 +1,197 @@
+{
+  "laatst_bijgewerkt": "2026-12-05T20:09:33.761682",
+  "aanbiedingen": {
+    "AH": [
+      {
+        "naam": "AH Biologisch Snoepgroente tomaat",
+        "actieprijs": 1.67,
+        "normale_prijs": 2.29,
+        "soort": "vers",
+        "voorwaarde": "3 voor €5,00",
+        "vanaf": 3
+      },
+      {
+        "naam": "AH Biologisch Grapefruit",
+        "actieprijs": 0.84,
+        "normale_prijs": 1.29,
+        "soort": "vers"
+      },
+      {
+        "naam": "AH Biologisch Snoepgroente wortel",
+        "actieprijs": 1.67,
+        "normale_prijs": 1.99,
+        "soort": "vers",
+        "voorwaarde": "3 voor €5,00",
+        "vanaf": 3
+      },
+      {
+        "naam": "AH Biologisch Ginger mango verse appel mango gember",
+        "actieprijs": 0.99,
+        "normale_prijs": 1.19,
+        "soort": "vers",
+        "voorwaarde": "6 voor €5,95",
+        "vanaf": 6
+      }
+    ],
+    "Jumbo": [
+      {
+        "naam": "Heinz Tomaten blokjes biologisch",
+        "actieprijs": 0.99,
+        "normale_prijs": 2.29,
+        "soort": "voorraad",
+        "laagste_ooit_prijs": 0.99,
+        "laagste_ooit_datum": "2026-09-16",
+        "eerder_gezien": 2
+      },
+      {
+        "naam": "Heinz Tomaten gezeefd biologisch",
+        "actieprijs": 0.99,
+        "normale_prijs": 1.79,
+        "soort": "voorraad",
+        "laagste_ooit_prijs": 0.99,
+        "laagste_ooit_datum": "2026-09-16",
+        "eerder_gezien": 5
+      },
+      {
+        "naam": "Jumbo Biologische Trostomaten 500 g",
+        "actieprijs": 2.49,
+        "normale_prijs": 3.29,
+        "soort": "vers"
+      },
+      {
+        "naam": "Heinz Tomaten gepeld biologisch",
+        "actieprijs": 0.99,
+        "normale_prijs": 1.59,
+        "soort": "voorraad",
+        "laagste_ooit_prijs": 0.99,
+        "laagste_ooit_datum": "2026-09-16",
+        "eerder_gezien": 5
+      },
+      {
+        "naam": "Jumbo Biologisch Shiitake 125 g",
+        "actieprijs": 1.89,
+        "normale_prijs": 2.29,
+        "soort": "vers"
+      }
+    ],
+    "Lidl": [],
+    "Aldi": [],
+    "Dirk": [],
+    "Plus": [
+      {
+        "naam": "Biologisch PLUS Vastkokende aardappel",
+        "actieprijs": 4.49,
+        "normale_prijs": 5.59,
+        "soort": "vers"
+      },
+      {
+        "naam": "Biologisch PLUS Kruimige aardappelen",
+        "actieprijs": 4.49,
+        "normale_prijs": 5.59,
+        "soort": "vers"
+      },
+      {
+        "naam": "Consenza GV Gember-citroen koekjes  bio",
+        "actieprijs": 2.84,
+        "normale_prijs": 3.79,
+        "soort": "voorraad"
+      },
+      {
+        "naam": "Biologisch PLUS Wortelen",
+        "actieprijs": 1.49,
+        "normale_prijs": 1.85,
+        "soort": "vers"
+      }
+    ],
+    "Ekoplaza": [
+      {
+        "naam": "Gieser Wildeman peren (stoofperen)",
+        "actieprijs": 1.79,
+        "normale_prijs": 2.99,
+        "soort": "vers"
+      },
+      {
+        "naam": "Oranje pompoen",
+        "actieprijs": 1.99,
+        "normale_prijs": 2.99,
+        "soort": "vers"
+      },
+      {
+        "naam": "Mandarijnen in doosje",
+        "actieprijs": 5.99,
+        "normale_prijs": 6.99,
+        "soort": "vers"
+      },
+      {
+        "naam": "Oesterzwammen",
+        "actieprijs": 2.59,
+        "normale_prijs": 3.29,
+        "soort": "vers"
+      },
+      {
+        "naam": "Bospeen",
+        "actieprijs": 2.99,
+        "normale_prijs": 3.69,
+        "soort": "vers"
+      },
+      {
+        "naam": "Koolrabi",
+        "actieprijs": 1.99,
+        "normale_prijs": 2.59,
+        "soort": "vers"
+      },
+      {
+        "naam": "Knolselderij",
+        "actieprijs": 1.99,
+        "normale_prijs": 2.59,
+        "soort": "vers"
+      },
+      {
+        "naam": "Frambozen",
+        "actieprijs": 3.99,
+        "normale_prijs": 4.59,
+        "soort": "vers"
+      },
+      {
+        "naam": "Spaghetti & macaroni groentemix",
+        "actieprijs": 2.59,
+        "normale_prijs": 2.99,
+        "soort": "vers"
+      },
+      {
+        "naam": "Aziatische wokgroenten",
+        "actieprijs": 2.59,
+        "normale_prijs": 2.99,
+        "soort": "vers"
+      },
+      {
+        "naam": "Gekookte kastanje (vacuüm)",
+        "actieprijs": 4.59,
+        "normale_prijs": 4.99,
+        "soort": "voorraad"
+      }
+    ],
+    "Poiesz": [
+      {
+        "naam": "Bio+ Elstar appels",
+        "actieprijs": 2.19,
+        "normale_prijs": 4.39,
+        "soort": "vers"
+      }
+    ],
+    "DekaMarkt": [],
+    "Vomar": []
+  },
+  "winkelstatus": {
+    "AH": "ok",
+    "Jumbo": "ok",
+    "Lidl": "ok",
+    "Aldi": "ok",
+    "Dirk": "ok",
+    "Plus": "ok",
+    "Ekoplaza": "ok",
+    "Poiesz": "ok",
+    "DekaMarkt": "ok",
+    "Vomar": "ok"
+  }
+}
