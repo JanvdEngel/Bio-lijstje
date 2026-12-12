@@ -1,0 +1,327 @@
+{
+  "laatst_bijgewerkt": "2026-12-12T06:01:43.272831",
+  "aanbiedingen": {
+    "AH": [
+      {
+        "naam": "Iglo Biologische spinazie à la crème",
+        "actieprijs": 2.24,
+        "normale_prijs": 2.99,
+        "soort": "voorraad",
+        "voorwaarde": "2 voor €4,49",
+        "vanaf": 2
+      },
+      {
+        "naam": "AH Biologisch Snoepgroente tomaat",
+        "actieprijs": 1.67,
+        "normale_prijs": 2.29,
+        "soort": "vers",
+        "voorwaarde": "3 voor €5,00",
+        "vanaf": 3
+      },
+      {
+        "naam": "AH Biologisch Zuurkool",
+        "actieprijs": 1.25,
+        "normale_prijs": 1.79,
+        "soort": "voorraad",
+        "voorwaarde": "2 voor €2,49",
+        "vanaf": 2
+      },
+      {
+        "naam": "AH Biologisch Rode bieten gekookt",
+        "actieprijs": 0.99,
+        "normale_prijs": 1.49,
+        "soort": "voorraad",
+        "laagste_ooit_prijs": 1.09,
+        "laagste_ooit_datum": "2026-08-24",
+        "eerder_gezien": 1
+      },
+      {
+        "naam": "AH Biologisch Snoepgroente wortel",
+        "actieprijs": 1.67,
+        "normale_prijs": 1.99,
+        "soort": "vers",
+        "voorwaarde": "3 voor €5,00",
+        "vanaf": 3
+      },
+      {
+        "naam": "AH Biologisch Ginger mango verse appel mango gember",
+        "actieprijs": 0.99,
+        "normale_prijs": 1.19,
+        "soort": "vers",
+        "voorwaarde": "6 voor €5,95",
+        "vanaf": 6
+      }
+    ],
+    "Jumbo": [
+      {
+        "naam": "Hak Spinazie met Room Bio 345 g",
+        "actieprijs": 1.5,
+        "normale_prijs": 2.99,
+        "soort": "voorraad",
+        "voorwaarde": "2 voor €2,99",
+        "vanaf": 2
+      },
+      {
+        "naam": "Hak Gesneden Bonen Bio 670 g",
+        "actieprijs": 1.5,
+        "normale_prijs": 2.99,
+        "soort": "voorraad",
+        "voorwaarde": "2 voor €2,99",
+        "vanaf": 2,
+        "laagste_ooit_prijs": 2.0,
+        "laagste_ooit_datum": "2026-11-17",
+        "eerder_gezien": 1
+      },
+      {
+        "naam": "Hak Sperziebonen Bio 675 g",
+        "actieprijs": 1.4,
+        "normale_prijs": 2.79,
+        "soort": "voorraad",
+        "voorwaarde": "2 voor €2,79",
+        "vanaf": 2,
+        "laagste_ooit_prijs": 2.0,
+        "laagste_ooit_datum": "2026-11-17",
+        "eerder_gezien": 1
+      },
+      {
+        "naam": "Hak Rode Bieten Sticks Bio 355 g",
+        "actieprijs": 1.29,
+        "normale_prijs": 2.59,
+        "soort": "voorraad",
+        "voorwaarde": "2 voor €2,59",
+        "vanaf": 2
+      },
+      {
+        "naam": "Hak Gesneden Bonen Bio 340 g",
+        "actieprijs": 1.2,
+        "normale_prijs": 2.39,
+        "soort": "voorraad",
+        "voorwaarde": "2 voor €2,39",
+        "vanaf": 2
+      },
+      {
+        "naam": "Hak Rode Bieten Schijven Bio 355 g",
+        "actieprijs": 1.09,
+        "normale_prijs": 2.19,
+        "soort": "voorraad",
+        "voorwaarde": "2 voor €2,19",
+        "vanaf": 2
+      },
+      {
+        "naam": "Hak Rode Bieten Schijven Bio 180 g",
+        "actieprijs": 0.99,
+        "normale_prijs": 1.99,
+        "soort": "voorraad",
+        "voorwaarde": "2 voor €1,99",
+        "vanaf": 2
+      },
+      {
+        "naam": "Hak Wijnzuurkool Bio 340 g",
+        "actieprijs": 0.99,
+        "normale_prijs": 1.99,
+        "soort": "voorraad",
+        "voorwaarde": "2 voor €1,99",
+        "vanaf": 2
+      },
+      {
+        "naam": "Hak Gebroken Sperziebonen Bio 340 g",
+        "actieprijs": 0.97,
+        "normale_prijs": 1.95,
+        "soort": "voorraad",
+        "voorwaarde": "2 voor €1,95",
+        "vanaf": 2
+      },
+      {
+        "naam": "Hak Sperziebonen Bio 185 g",
+        "actieprijs": 0.82,
+        "normale_prijs": 1.65,
+        "soort": "voorraad",
+        "voorwaarde": "2 voor €1,65",
+        "vanaf": 2
+      },
+      {
+        "naam": "Jumbo Gekookte Bietjes Biologisch 500 g",
+        "actieprijs": 0.99,
+        "normale_prijs": 1.49,
+        "soort": "voorraad",
+        "laagste_ooit_prijs": 1.29,
+        "laagste_ooit_datum": "2026-09-23",
+        "eerder_gezien": 1
+      }
+    ],
+    "Lidl": [
+      {
+        "naam": "MATRIKET Bio aardappels vastkokend",
+        "actieprijs": 2.29,
+        "normale_prijs": 2.95,
+        "soort": "vers",
+        "kaart": true,
+        "voorwaarde": "met Lidl Plus"
+      },
+      {
+        "naam": "Bio aardappels kruimig",
+        "actieprijs": 2.29,
+        "normale_prijs": 2.95,
+        "soort": "vers",
+        "kaart": true,
+        "voorwaarde": "met Lidl Plus"
+      },
+      {
+        "naam": "Bio flespompoen of hokkaido",
+        "actieprijs": 1.49,
+        "normale_prijs": 1.99,
+        "soort": "vers",
+        "kaart": true,
+        "voorwaarde": "met Lidl Plus",
+        "laagste_ooit_prijs": 1.69,
+        "laagste_ooit_datum": "2026-09-07",
+        "eerder_gezien": 1
+      },
+      {
+        "naam": "BIO ORGANIC Bio rode bieten",
+        "actieprijs": 0.99,
+        "normale_prijs": 1.25,
+        "soort": "vers",
+        "kaart": true,
+        "voorwaarde": "met Lidl Plus"
+      }
+    ],
+    "Aldi": [],
+    "Dirk": [],
+    "Plus": [
+      {
+        "naam": "Biologisch PLUS Rucola",
+        "actieprijs": 0.99,
+        "normale_prijs": 1.39,
+        "soort": "vers",
+        "laagste_ooit_prijs": 1.0,
+        "laagste_ooit_datum": "2026-11-04",
+        "eerder_gezien": 1
+      }
+    ],
+    "Ekoplaza": [
+      {
+        "naam": "Zoete bataat",
+        "actieprijs": 2.39,
+        "normale_prijs": 3.59,
+        "soort": "vers"
+      },
+      {
+        "naam": "Butternut pompoen",
+        "actieprijs": 1.99,
+        "normale_prijs": 2.99,
+        "soort": "vers"
+      },
+      {
+        "naam": "Spitskool",
+        "actieprijs": 2.39,
+        "normale_prijs": 3.29,
+        "soort": "vers",
+        "laagste_ooit_prijs": 2.49,
+        "laagste_ooit_datum": "2026-11-11",
+        "eerder_gezien": 1
+      },
+      {
+        "naam": "Conference peren",
+        "actieprijs": 2.39,
+        "normale_prijs": 2.99,
+        "soort": "vers"
+      },
+      {
+        "naam": "Paksoi",
+        "actieprijs": 1.99,
+        "normale_prijs": 2.59,
+        "soort": "vers",
+        "laagste_ooit_prijs": 1.59,
+        "laagste_ooit_datum": "2026-10-29",
+        "eerder_gezien": 2
+      },
+      {
+        "naam": "Bimi®",
+        "actieprijs": 2.99,
+        "normale_prijs": 3.59,
+        "soort": "vers"
+      },
+      {
+        "naam": "Trostomaten",
+        "actieprijs": 2.49,
+        "normale_prijs": 2.99,
+        "soort": "vers"
+      },
+      {
+        "naam": "Gesneden boerenkool",
+        "actieprijs": 2.59,
+        "normale_prijs": 2.99,
+        "soort": "vers"
+      }
+    ],
+    "Poiesz": [
+      {
+        "naam": "Bio+ rode kool met appel",
+        "actieprijs": 1.0,
+        "normale_prijs": 1.79,
+        "soort": "vers"
+      },
+      {
+        "naam": "Bio+ Rode Bieten Gekookt",
+        "actieprijs": 1.0,
+        "normale_prijs": 1.49,
+        "soort": "voorraad"
+      },
+      {
+        "naam": "Bio+ kerriezuurkool",
+        "actieprijs": 1.0,
+        "normale_prijs": 1.29,
+        "soort": "voorraad",
+        "laagste_ooit_prijs": 1.0,
+        "laagste_ooit_datum": "2026-11-03",
+        "eerder_gezien": 1
+      },
+      {
+        "naam": "Bio+ wijnzuurkool",
+        "actieprijs": 1.0,
+        "normale_prijs": 1.29,
+        "soort": "voorraad"
+      },
+      {
+        "naam": "Bio+ Biologische Naturel Zuurkool",
+        "actieprijs": 1.0,
+        "normale_prijs": 1.09,
+        "soort": "voorraad"
+      },
+      {
+        "naam": "Bio+ kruidenzuurkool",
+        "actieprijs": 1.0,
+        "normale_prijs": 1.09,
+        "soort": "voorraad"
+      }
+    ],
+    "DekaMarkt": [
+      {
+        "naam": "Mutti Biologische tomatenpuree",
+        "actieprijs": 2.09,
+        "normale_prijs": 2.79,
+        "soort": "vers"
+      },
+      {
+        "naam": "Bio+ Fruitspread aardbeien",
+        "actieprijs": 1.99,
+        "normale_prijs": 2.65,
+        "soort": "vers"
+      }
+    ],
+    "Vomar": []
+  },
+  "winkelstatus": {
+    "AH": "ok",
+    "Jumbo": "ok",
+    "Lidl": "ok",
+    "Aldi": "ok",
+    "Dirk": "ok",
+    "Plus": "ok",
+    "Ekoplaza": "ok",
+    "Poiesz": "ok",
+    "DekaMarkt": "ok",
+    "Vomar": "ok"
+  }
+}
