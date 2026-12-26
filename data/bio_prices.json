@@ -1,0 +1,205 @@
+{
+  "laatst_bijgewerkt": "2026-12-26T06:01:48.814305",
+  "aanbiedingen": {
+    "AH": [
+      {
+        "naam": "AH Biologisch Medjoul dadels",
+        "actieprijs": 3.29,
+        "normale_prijs": 4.39,
+        "soort": "vers"
+      },
+      {
+        "naam": "AH Biologisch Handsinaasappelen",
+        "actieprijs": 2.5,
+        "normale_prijs": 3.29,
+        "soort": "vers",
+        "voorwaarde": "2 voor €4,99",
+        "vanaf": 2
+      },
+      {
+        "naam": "AH Biologisch Snoepgroente tomaat",
+        "actieprijs": 1.67,
+        "normale_prijs": 2.29,
+        "soort": "vers",
+        "voorwaarde": "3 voor €5,00",
+        "vanaf": 3
+      },
+      {
+        "naam": "AH Biologisch Cherrytomaten",
+        "actieprijs": 2.5,
+        "normale_prijs": 2.99,
+        "soort": "vers",
+        "voorwaarde": "2 voor €4,99",
+        "vanaf": 2
+      },
+      {
+        "naam": "AH Biologisch Trostomaten",
+        "actieprijs": 2.5,
+        "normale_prijs": 2.99,
+        "soort": "vers",
+        "voorwaarde": "2 voor €4,99",
+        "vanaf": 2,
+        "laagste_ooit_prijs": 2.5,
+        "laagste_ooit_datum": "2026-12-21",
+        "eerder_gezien": 1
+      },
+      {
+        "naam": "AH Biologisch Snoepgroente wortel",
+        "actieprijs": 1.67,
+        "normale_prijs": 1.99,
+        "soort": "vers",
+        "voorwaarde": "3 voor €5,00",
+        "vanaf": 3
+      },
+      {
+        "naam": "AH Biologisch Ginger mango verse appel mango gember",
+        "actieprijs": 0.99,
+        "normale_prijs": 1.19,
+        "soort": "vers",
+        "voorwaarde": "6 voor €5,95",
+        "vanaf": 6
+      }
+    ],
+    "Jumbo": [],
+    "Lidl": [],
+    "Aldi": [],
+    "Dirk": [],
+    "Plus": [
+      {
+        "naam": "Biologisch PLUS Gember",
+        "actieprijs": 1.09,
+        "normale_prijs": 2.19,
+        "soort": "vers",
+        "voorwaarde": "2 voor €2,19",
+        "vanaf": 2
+      }
+    ],
+    "Ekoplaza": [
+      {
+        "naam": "Perssinaasappels",
+        "actieprijs": 2.98,
+        "normale_prijs": 4.98,
+        "soort": "vers"
+      },
+      {
+        "naam": "Granaatappel",
+        "actieprijs": 1.89,
+        "normale_prijs": 3.59,
+        "soort": "vers"
+      },
+      {
+        "naam": "Rode kool",
+        "actieprijs": 1.99,
+        "normale_prijs": 2.99,
+        "soort": "vers"
+      },
+      {
+        "naam": "Snacktomaten mix",
+        "actieprijs": 3.99,
+        "normale_prijs": 4.99,
+        "soort": "vers"
+      },
+      {
+        "naam": "Frambozen",
+        "actieprijs": 3.99,
+        "normale_prijs": 4.99,
+        "soort": "vers",
+        "laagste_ooit_prijs": 3.99,
+        "laagste_ooit_datum": "2026-12-02",
+        "eerder_gezien": 1
+      },
+      {
+        "naam": "Verse dadels in chocolade",
+        "actieprijs": 4.99,
+        "normale_prijs": 5.99,
+        "soort": "vers"
+      },
+      {
+        "naam": "Mandarijnen in doosje",
+        "actieprijs": 5.99,
+        "normale_prijs": 6.99,
+        "soort": "vers"
+      },
+      {
+        "naam": "Venkel",
+        "actieprijs": 1.79,
+        "normale_prijs": 2.7,
+        "soort": "vers",
+        "laagste_ooit_prijs": 2.09,
+        "laagste_ooit_datum": "2026-11-25",
+        "eerder_gezien": 3
+      },
+      {
+        "naam": "Portobello",
+        "actieprijs": 1.99,
+        "normale_prijs": 2.59,
+        "soort": "vers"
+      },
+      {
+        "naam": "Bindsla (little gem)",
+        "actieprijs": 1.99,
+        "normale_prijs": 2.59,
+        "soort": "vers"
+      },
+      {
+        "naam": "Cranberries",
+        "actieprijs": 3.99,
+        "normale_prijs": 4.59,
+        "soort": "vers"
+      },
+      {
+        "naam": "Bimi®",
+        "actieprijs": 2.99,
+        "normale_prijs": 3.59,
+        "soort": "vers"
+      },
+      {
+        "naam": "Spinazie",
+        "actieprijs": 3.59,
+        "normale_prijs": 3.99,
+        "soort": "vers"
+      },
+      {
+        "naam": "Spruiten",
+        "actieprijs": 3.59,
+        "normale_prijs": 3.99,
+        "soort": "vers"
+      },
+      {
+        "naam": "Kastanjechampignons",
+        "actieprijs": 2.29,
+        "normale_prijs": 2.59,
+        "soort": "vers"
+      }
+    ],
+    "Poiesz": [
+      {
+        "naam": "Bio+ Biologische Flespompoen",
+        "actieprijs": 2.5,
+        "normale_prijs": 2.99,
+        "soort": "vers"
+      }
+    ],
+    "DekaMarkt": [],
+    "Vomar": [
+      {
+        "naam": "Hollandse Flespompoen of Bio+ Rode Bieten Gekookt",
+        "actieprijs": 0.99,
+        "normale_prijs": 1.25,
+        "soort": "voorraad"
+      }
+    ]
+  },
+  "winkelstatus": {
+    "AH": "ok",
+    "Jumbo": "ok",
+    "Lidl": "ok",
+    "Aldi": "ok",
+    "Dirk": "ok",
+    "Plus": "ok",
+    "Ekoplaza": "ok",
+    "Poiesz": "ok",
+    "DekaMarkt": "ok",
+    "Vomar": "ok"
+  }
+}
