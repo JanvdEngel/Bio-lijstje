@@ -1,0 +1,299 @@
+{
+  "laatst_bijgewerkt": "2027-01-02T06:01:38.297914",
+  "aanbiedingen": {
+    "AH": [
+      {
+        "naam": "AH Biologisch Snoepgroente tomaat",
+        "actieprijs": 1.67,
+        "normale_prijs": 2.29,
+        "soort": "vers",
+        "voorwaarde": "3 voor €5,00",
+        "vanaf": 3
+      },
+      {
+        "naam": "AH Biologisch Snoepgroente wortel",
+        "actieprijs": 1.67,
+        "normale_prijs": 1.99,
+        "soort": "vers",
+        "voorwaarde": "3 voor €5,00",
+        "vanaf": 3
+      },
+      {
+        "naam": "AH Biologisch Ginger mango verse appel mango gember",
+        "actieprijs": 0.99,
+        "normale_prijs": 1.19,
+        "soort": "vers",
+        "voorwaarde": "6 voor €5,95",
+        "vanaf": 6
+      }
+    ],
+    "Jumbo": [
+      {
+        "naam": "Heinz Tomaten blokjes biologisch",
+        "actieprijs": 0.99,
+        "normale_prijs": 2.29,
+        "soort": "voorraad",
+        "laagste_ooit_prijs": 0.99,
+        "laagste_ooit_datum": "2026-09-16",
+        "eerder_gezien": 2
+      },
+      {
+        "naam": "Jumbo Biologisch Zoete Punt-Paprika 2 Stuks",
+        "actieprijs": 1.99,
+        "normale_prijs": 2.99,
+        "soort": "vers"
+      },
+      {
+        "naam": "Heinz Tomaten gezeefd biologisch",
+        "actieprijs": 0.99,
+        "normale_prijs": 1.79,
+        "soort": "voorraad",
+        "laagste_ooit_prijs": 0.99,
+        "laagste_ooit_datum": "2026-09-16",
+        "eerder_gezien": 5
+      },
+      {
+        "naam": "Heinz Tomaten gepeld biologisch",
+        "actieprijs": 0.99,
+        "normale_prijs": 1.69,
+        "soort": "voorraad",
+        "laagste_ooit_prijs": 0.99,
+        "laagste_ooit_datum": "2026-09-16",
+        "eerder_gezien": 6
+      }
+    ],
+    "Lidl": [
+      {
+        "naam": "Bio citroen",
+        "actieprijs": 0.49,
+        "normale_prijs": 0.69,
+        "soort": "vers",
+        "kaart": true,
+        "voorwaarde": "met Lidl Plus"
+      }
+    ],
+    "Aldi": [],
+    "Dirk": [
+      {
+        "naam": "Bio+ Biologische winterpeen",
+        "actieprijs": 1.49,
+        "normale_prijs": 1.69,
+        "soort": "vers",
+        "laagste_ooit_prijs": 0.99,
+        "laagste_ooit_datum": "2026-10-07",
+        "eerder_gezien": 1
+      },
+      {
+        "naam": "Bio+ Bio gele uien",
+        "actieprijs": 0.89,
+        "normale_prijs": 0.99,
+        "soort": "vers",
+        "laagste_ooit_prijs": 0.79,
+        "laagste_ooit_datum": "2026-11-04",
+        "eerder_gezien": 1
+      }
+    ],
+    "Plus": [
+      {
+        "naam": "BioToday Avocado-olie bio",
+        "actieprijs": 5.5,
+        "normale_prijs": 10.99,
+        "soort": "voorraad",
+        "laagste_ooit_prijs": 4.5,
+        "laagste_ooit_datum": "2026-10-14",
+        "eerder_gezien": 1
+      },
+      {
+        "naam": "Raw Organic Food Gojibessen biologisch",
+        "actieprijs": 4.04,
+        "normale_prijs": 8.09,
+        "soort": "voorraad"
+      },
+      {
+        "naam": "Smaakt Mangoreepjes bio",
+        "actieprijs": 4.0,
+        "normale_prijs": 7.99,
+        "soort": "vers"
+      },
+      {
+        "naam": "Smaakt Zure kersen bio",
+        "actieprijs": 3.94,
+        "normale_prijs": 7.89,
+        "soort": "vers",
+        "laagste_ooit_prijs": 3.4,
+        "laagste_ooit_datum": "2026-10-14",
+        "eerder_gezien": 1
+      },
+      {
+        "naam": "BioToday Citroen amandelkoeken biologisch",
+        "actieprijs": 2.2,
+        "normale_prijs": 4.39,
+        "soort": "vers",
+        "laagste_ooit_prijs": 2.1,
+        "laagste_ooit_datum": "2026-10-14",
+        "eerder_gezien": 1
+      },
+      {
+        "naam": "Smaakt Banaan gedroogd 250g bio",
+        "actieprijs": 2.0,
+        "normale_prijs": 3.99,
+        "soort": "voorraad"
+      },
+      {
+        "naam": "Smaakt Dadels bio",
+        "actieprijs": 1.84,
+        "normale_prijs": 3.69,
+        "soort": "vers",
+        "laagste_ooit_prijs": 1.59,
+        "laagste_ooit_datum": "2026-10-14",
+        "eerder_gezien": 1
+      },
+      {
+        "naam": "Smaakt Mungbonen biologisch",
+        "actieprijs": 1.5,
+        "normale_prijs": 2.99,
+        "soort": "voorraad",
+        "laagste_ooit_prijs": 1.45,
+        "laagste_ooit_datum": "2026-10-14",
+        "eerder_gezien": 1
+      },
+      {
+        "naam": "Smaakt Zuurkool & gember/kurkuma bio",
+        "actieprijs": 1.34,
+        "normale_prijs": 2.69,
+        "soort": "voorraad"
+      },
+      {
+        "naam": "Smaakt Zuurkool & rode biet bio",
+        "actieprijs": 1.3,
+        "normale_prijs": 2.59,
+        "soort": "voorraad",
+        "laagste_ooit_prijs": 1.25,
+        "laagste_ooit_datum": "2026-10-14",
+        "eerder_gezien": 1
+      },
+      {
+        "naam": "Smaakt Lupinebonen bio",
+        "actieprijs": 1.3,
+        "normale_prijs": 2.59,
+        "soort": "voorraad",
+        "laagste_ooit_prijs": 1.29,
+        "laagste_ooit_datum": "2026-10-14",
+        "eerder_gezien": 1
+      },
+      {
+        "naam": "Smaakt Adukibonen bio",
+        "actieprijs": 1.24,
+        "normale_prijs": 2.49,
+        "soort": "voorraad",
+        "laagste_ooit_prijs": 1.25,
+        "laagste_ooit_datum": "2026-10-14",
+        "eerder_gezien": 1
+      },
+      {
+        "naam": "Smaakt Zwarte bonen bio",
+        "actieprijs": 1.24,
+        "normale_prijs": 2.49,
+        "soort": "voorraad",
+        "laagste_ooit_prijs": 1.25,
+        "laagste_ooit_datum": "2026-10-15",
+        "eerder_gezien": 1
+      },
+      {
+        "naam": "Biologisch PLUS Vastkokende aardappelen",
+        "actieprijs": 1.69,
+        "normale_prijs": 2.29,
+        "soort": "vers"
+      },
+      {
+        "naam": "Biologisch PLUS Kruimige aardappelen",
+        "actieprijs": 1.69,
+        "normale_prijs": 2.29,
+        "soort": "vers",
+        "laagste_ooit_prijs": 4.49,
+        "laagste_ooit_datum": "2026-12-03",
+        "eerder_gezien": 1
+      }
+    ],
+    "Ekoplaza": [
+      {
+        "naam": "Andijvie",
+        "actieprijs": 2.99,
+        "normale_prijs": 3.99,
+        "soort": "vers"
+      },
+      {
+        "naam": "Avocado",
+        "actieprijs": 2.39,
+        "normale_prijs": 3.38,
+        "soort": "vers"
+      },
+      {
+        "naam": "Shiitake",
+        "actieprijs": 2.59,
+        "normale_prijs": 3.29,
+        "soort": "vers"
+      },
+      {
+        "naam": "Gele kiwi's",
+        "actieprijs": 1.59,
+        "normale_prijs": 2.29,
+        "soort": "vers"
+      },
+      {
+        "naam": "Pastinaken",
+        "actieprijs": 1.29,
+        "normale_prijs": 1.99,
+        "soort": "vers"
+      },
+      {
+        "naam": "Rode van Boskoop appels",
+        "actieprijs": 2.39,
+        "normale_prijs": 2.99,
+        "soort": "vers"
+      },
+      {
+        "naam": "Rode bieten",
+        "actieprijs": 0.89,
+        "normale_prijs": 1.49,
+        "soort": "vers"
+      },
+      {
+        "naam": "Butternut pompoenblokjes",
+        "actieprijs": 1.99,
+        "normale_prijs": 2.59,
+        "soort": "vers"
+      },
+      {
+        "naam": "Prei",
+        "actieprijs": 1.59,
+        "normale_prijs": 2.18,
+        "soort": "vers",
+        "laagste_ooit_prijs": 1.99,
+        "laagste_ooit_datum": "2026-11-04",
+        "eerder_gezien": 1
+      },
+      {
+        "naam": "Veldsla",
+        "actieprijs": 1.99,
+        "normale_prijs": 2.29,
+        "soort": "vers"
+      }
+    ],
+    "Poiesz": [],
+    "DekaMarkt": [],
+    "Vomar": []
+  },
+  "winkelstatus": {
+    "AH": "ok",
+    "Jumbo": "ok",
+    "Lidl": "ok",
+    "Aldi": "ok",
+    "Dirk": "ok",
+    "Plus": "ok",
+    "Ekoplaza": "ok",
+    "Poiesz": "ok",
+    "DekaMarkt": "ok",
+    "Vomar": "ok"
+  }
+}
